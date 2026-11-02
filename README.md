@@ -63,6 +63,9 @@ Nodig: Windows 10/11 en Excel (Microsoft 365 / 2019 of nieuwer). Voor het uitlez
    - *Zo nodig / bij pijn* wordt als *Doorbraak* gezet met het **maximum** per 24 uur uit de
      doseercode (bijv. `P1CM6` = bij pijn 1 capsule, niet meer dan 6 per dag). Verlaag naar het
      werkelijke gebruik als dat minder was.
+   - Regels met een verstreken *theoretische einddatum* worden overgeslagen, behalve *zo nodig /
+     bij pijn*: die worden meegenomen zolang ze in de medicatiestatus staan (oranje, met de
+     einddatum erbij), omdat zo nodig vaak langer gebruikt wordt dan de einddatum aangeeft.
 3. Kies de reden van rotatie, de concentratie en de pompstap; lees het resultaat en de waarschuwingen.
 4. Klik op **Wis invoer** en sla de werkmap niet op met patiëntgegevens.
 

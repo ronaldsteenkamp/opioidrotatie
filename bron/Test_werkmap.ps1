@@ -26,7 +26,7 @@ try {
     $Nep = "OK`tPharmacom - Dossier - FICTIEVE TESTPATIENT`n" +
         "Srt`tEtiketnaam`tAfl. Hoev.`tDosering`tTh. einddatum`tActief`tStartdatum`tATC`n" +
         "G`tOXYCODON TABLET MGA 40MG`t60 ST`t2.1T`t`t`t01-10-2026`tN02AA05`n" +
-        "G`tOXYCODON CAPS 10MG`t30 ST`tP1CM6`t`t`t01-10-2026`tN02AA05`n" +
+        "G`tOXYCODON CAPS 10MG`t30 ST`tP1CM6`t01-01-2020`t`t01-12-2019`tN02AA05`n" +
         "G`tPARACETAMOL TABLET 500MG`t100 ST`t3.2T`t`t`t01-10-2026`tN02BE01`n" +
         "G`tFENTANYL PLEISTER 25UG/UUR`t10 ST`tD31PL`t`t`t01-10-2026`tN02AB03`n" +
         "G`tFENTANYL NEUSSPRAY 100UG/DO`t1 ST`tFENTN`t`t`t01-10-2026`tN02AB03`n" +

@@ -16,7 +16,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "Opioidrotatie_basis.xlsx"
-VERSIE = "Versie 1.7.1 - 15-10-2026"
+VERSIE = "Versie 1.7.2 - 02-11-2026"
 
 # ------------------------------------------------------------------ huisstijl
 BLAUW = "002664"        # BENU royal blue
@@ -799,6 +799,7 @@ lines = [
          "etiketnaam en vertaalt de doseercode. De kolom 'Uitgelezen uit Pharmacom' laat per regel zien wat er gelezen en hoe het vertaald is."),
     ("", "Zo nodig / bij pijn: wordt als 'Doorbraak' gezet met het MAXIMUM per 24 u uit de doseercode (bijv. P1CM6 = max. 6 per dag). "
          "Verlaag dit naar het werkelijke gebruik als dat minder is; staat er geen maximum in de code, dan blijft de dosis leeg. "
+         "Een verstreken theoretische einddatum: vaste medicatie wordt overgeslagen, zo nodig wordt meegenomen zolang het in de lijst staat. "
          "Oranje = controleren. Niet automatisch: buprenorfine sublinguaal, onbekende codes."),
     ("", "Nierfunctie: na de medicatiestatus opent het script het Diagnostisch dossier (Alt+I, Alt+D), neemt de nieuwste eGFR "
          "uit Laboratorium uitslagen over in stap 2 (bij voorkeur CKD-EPI; datum in de opmerking bij de cel; oranje als ouder dan "

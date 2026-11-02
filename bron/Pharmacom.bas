@@ -179,10 +179,18 @@ Public Function Verwerk(ByVal Tekst As String, Optional ByVal Stil As Boolean = 
             Dim Stof As String
             Stof = Opioid(Atc, Naam)
             If Stof <> "" Then
+                Dim EindOpm As String
+                EindOpm = ""
                 If IsDatum(Eind) Then
                     If DatumVan(Eind) < Date Then
-                        Overgeslagen = Overgeslagen & vbLf & "- " & Naam & " (" & Code & T("): therapie be{e}indigd op ") & Eind
-                        GoTo Volgende
+                        ' Zo nodig wordt vaak langer gebruikt dan de theoretische einddatum: staat het
+                        ' nog in de lijst, dan meenemen (oranje, zelf nakijken)
+                        If VertaalCode(Code).ZoNodig Then
+                            EindOpm = T("  |  theoretische einddatum ") & Eind & T(" verstreken: controleer of dit nog gebruikt wordt.")
+                        Else
+                            Overgeslagen = Overgeslagen & vbLf & "- " & Naam & " (" & Code & T("): therapie be{e}indigd op ") & Eind
+                            GoTo Volgende
+                        End If
                     End If
                 End If
                 If r > R_LAATST Then
@@ -190,7 +198,7 @@ Public Function Verwerk(ByVal Tekst As String, Optional ByVal Stil As Boolean = 
                     GoTo Volgende
                 End If
                 Dim Opm As String, Kort As String
-                If VulRegel(ws, r, Stof, Naam, Code, Veld(Velden, iHoev), Opm) Then
+                If VulRegel(ws, r, Stof, Naam, Code, Veld(Velden, iHoev), Opm, EindOpm) Then
                     r = r + 1
                 Else
                     NietIngevuld = NietIngevuld & vbLf & "- " & Naam & " (" & Code & "): " & Opm
@@ -220,7 +228,8 @@ End Function
 ' Vult regel r van blok 1. Geeft False (met reden in Opm) als de regel niet
 ' ingevuld kan worden.
 Private Function VulRegel(ws As Worksheet, ByVal r As Long, ByVal Stof As String, ByVal Naam As String, _
-                          ByVal Code As String, ByVal Hoev As String, ByRef Opm As String) As Boolean
+                          ByVal Code As String, ByVal Hoev As String, ByRef Opm As String, _
+                          Optional ByVal EindOpm As String = "") As Boolean
     Dim Weg As String, Middel As String
     Weg = Toedieningsweg(Naam)
     Middel = TabelNaam(Stof, Weg)
@@ -311,6 +320,8 @@ Private Function VulRegel(ws As Worksheet, ByVal r As Long, ByVal Stof As String
         End If
         If Middel = "Methadon oraal" Then LetOp = True
     End If
+
+    If EindOpm <> "" Then LetOp = True: Uitleg = Uitleg & EindOpm
 
     ws.Cells(r, "B").Value = Soort
     ws.Cells(r, "C").Value = Middel
