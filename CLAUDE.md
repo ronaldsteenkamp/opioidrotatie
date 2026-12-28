@@ -1,0 +1,1 @@
+Werk aan het einde van elke sessie waarin iets is veranderd `STATUS.md` bij: status, laatst_gewerkt, laatste resultaat, één concrete volgende stap en waarop gewacht wordt. Behoud het bestaande formaat. Zet er nooit wachtwoorden, tokens, patiëntgegevens of andere vertrouwelijke informatie in.
