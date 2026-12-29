@@ -51,6 +51,12 @@ try {
     $Top = $Ws.Range('A1').Top + 18
     Knop 'KnopWis' 'Wis invoer' 'WisInvoer' ($Rechts - 92) 92 'FFFFFF' '002664' $null
     Knop 'KnopLees' ('Lees uit Pharmacom   ' + [char]0x00B7 + '   Ctrl+Alt+F3') 'LeesUitPharmacom' ($Rechts - 92 - 10 - 230) 230 '58A618' 'FFFFFF' $null
+    # Logo van de maker op Toelichting, naast de contacttekst (rij 5-9)
+    $Ts = $Wb.Worksheets.Item('Toelichting')
+    $Logo = $Ts.Shapes.AddPicture((Join-Path $Bron 'rs-logo.png'), 0, -1, $Ts.Range('B5').Left + 8, $Ts.Range('B5').Top + 6, 58, 27)
+    $Logo.Name = 'LogoMaker'
+    $Logo.AlternativeText = ''
+    $Logo.Placement = 2
     $Ws.Activate()
     $X.ActiveWindow.ScrollRow = 1
     $Ws.Range('B10').Select()

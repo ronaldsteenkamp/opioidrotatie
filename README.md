@@ -154,3 +154,5 @@ openpyxl. Pas de werkmap niet met de hand aan, maar de bronbestanden, en bouw op
 ## Licentie
 
 [MIT](LICENSE).
+
+Vragen? Ronald Steenkamp, rsteenkamp@benu.nl

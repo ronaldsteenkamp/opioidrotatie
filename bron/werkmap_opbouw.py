@@ -16,7 +16,11 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "Opioidrotatie_basis.xlsx"
-VERSIE = "Versie 1.7.2 - 02-11-2026"
+VERSIE = "Versie 1.7.3 - 29-12-2026"
+MAKER = "Ronald Steenkamp"
+MAKER_MAIL = "rsteenkamp@benu.nl"
+MAKER_LINK = (f"mailto:{MAKER_MAIL}?subject=Opio%C3%AFdrotatie%20{VERSIE.split()[1]}%3A%20vraag%2C%20fout%20of%20idee")
+PATIENTVRAAG = "Voor vragen over een patiënt: overleg met de behandelaar of het pijnteam."
 
 # ------------------------------------------------------------------ huisstijl
 BLAUW = "002664"        # BENU royal blue
@@ -654,6 +658,14 @@ for k in range(1, len(warns) + 1):
 ws.conditional_formatting.add(f"B{W0}:I{W0}", FormulaRule(formula=[f'$B${W0}="✓"'], fill=cf_fill(GROEN_L),
                                                           font=Font(color=GROEN_D)))
 EIND = W1
+# Contactregel van de maker, onder de rekenhulp en buiten het afdrukgebied
+ws[f"B{EIND + 2}"] = f"Gemaakt door {MAKER}. Vraag, fout of idee? {MAKER_MAIL}. Stuur geen patiëntgegevens mee."
+ws[f"B{EIND + 2}"].hyperlink = MAKER_LINK
+ws[f"B{EIND + 2}"].font = Font(name=F, size=9, color=GROEN_D, underline="single")
+ws[f"B{EIND + 3}"] = PATIENTVRAAG
+ws[f"B{EIND + 3}"].font = font(9)
+for r in (EIND + 2, EIND + 3):
+    ws[f"B{r}"].alignment = Alignment(vertical="center", indent=1)
 ws.freeze_panes = "A5"
 ws.print_area = f"A1:J{EIND}"
 ws.print_options.horizontalCentered = True
@@ -775,6 +787,21 @@ ts.sheet_properties.tabColor = GRIJS
 ts.page_setup.fitToWidth = 1
 ts.page_setup.fitToHeight = 0
 ts.sheet_properties.pageSetUpPr.fitToPage = True
+# Contactblok van de maker (rij 5-9); het logo komt erbij in Bouw_werkmap.ps1, links naast de tekst
+for r, t, f_ in (
+    (5, f"Gemaakt door {MAKER}", f_sterk),
+    (6, "Vraag, fout of idee? Neem contact met mij op.", font(10)),
+    (7, MAKER_MAIL, Font(name=F, size=10, color=GROEN_D, underline="single")),
+    (8, "Stuur geen patiëntgegevens mee.", font(9)),
+    (9, PATIENTVRAAG, font(9)),
+):
+    c = ts.cell(row=r, column=2, value=t)
+    c.font = f_
+    c.alignment = Alignment(vertical="center", indent=9)
+    ts.row_dimensions[r].height = 17
+ts["B7"].hyperlink = MAKER_LINK
+ts["B7"].font = Font(name=F, size=10, color=GROEN_D, underline="single")
+ts.row_dimensions[10].height = 8
 H = "kop"
 lines = [
     (H, "Werkwijze"),
@@ -842,7 +869,7 @@ lines = [
     ("klein", VERSIE + "  ·  factoren volgens KNMP IM  ·  uitlezen uit Pharmacom  ·  github.com/ronaldsteenkamp/opioidrotatie"),
 ]
 for i, (soort, t) in enumerate(lines):
-    r = 5 + i
+    r = 11 + i
     c = ts.cell(row=r, column=2, value=t)
     if soort == H:
         c.font = Font(name=FS, size=12, color=BLAUW)
