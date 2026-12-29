@@ -659,7 +659,7 @@ ws.conditional_formatting.add(f"B{W0}:I{W0}", FormulaRule(formula=[f'$B${W0}="�
                                                           font=Font(color=GROEN_D)))
 EIND = W1
 # Contactregel van de maker, onder de rekenhulp en buiten het afdrukgebied
-ws[f"B{EIND + 2}"] = f"Gemaakt door {MAKER}. Vraag, fout of idee? {MAKER_MAIL}. Stuur geen patiëntgegevens mee."
+ws[f"B{EIND + 2}"] = f"Gemaakt door {MAKER}. Vraag, fout of idee? {MAKER_MAIL}"
 ws[f"B{EIND + 2}"].hyperlink = MAKER_LINK
 ws[f"B{EIND + 2}"].font = Font(name=F, size=9, color=GROEN_D, underline="single")
 ws[f"B{EIND + 3}"] = PATIENTVRAAG
@@ -787,13 +787,12 @@ ts.sheet_properties.tabColor = GRIJS
 ts.page_setup.fitToWidth = 1
 ts.page_setup.fitToHeight = 0
 ts.sheet_properties.pageSetUpPr.fitToPage = True
-# Contactblok van de maker (rij 5-9); het logo komt erbij in Bouw_werkmap.ps1, links naast de tekst
+# Contactblok van de maker (rij 5-8); het logo komt erbij in Bouw_werkmap.ps1, links naast de tekst
 for r, t, f_ in (
     (5, f"Gemaakt door {MAKER}", f_sterk),
     (6, "Vraag, fout of idee? Neem contact met mij op.", font(10)),
     (7, MAKER_MAIL, Font(name=F, size=10, color=GROEN_D, underline="single")),
-    (8, "Stuur geen patiëntgegevens mee.", font(9)),
-    (9, PATIENTVRAAG, font(9)),
+    (8, PATIENTVRAAG, font(9)),
 ):
     c = ts.cell(row=r, column=2, value=t)
     c.font = f_
@@ -801,7 +800,7 @@ for r, t, f_ in (
     ts.row_dimensions[r].height = 17
 ts["B7"].hyperlink = MAKER_LINK
 ts["B7"].font = Font(name=F, size=10, color=GROEN_D, underline="single")
-ts.row_dimensions[10].height = 8
+ts.row_dimensions[9].height = 8
 H = "kop"
 lines = [
     (H, "Werkwijze"),
@@ -869,7 +868,7 @@ lines = [
     ("klein", VERSIE + "  ·  factoren volgens KNMP IM  ·  uitlezen uit Pharmacom  ·  github.com/ronaldsteenkamp/opioidrotatie"),
 ]
 for i, (soort, t) in enumerate(lines):
-    r = 11 + i
+    r = 10 + i
     c = ts.cell(row=r, column=2, value=t)
     if soort == H:
         c.font = Font(name=FS, size=12, color=BLAUW)
